@@ -52,7 +52,7 @@ def save_pdf_with_binding(images_or_writer, out_path):
         from pypdf import PdfWriter
         import io
         writer = PdfWriter()
-        writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
+        writer.compress_identical_objects()
         for img in images_or_writer:
             buf = io.BytesIO()
             img.save(buf, format="PDF")
@@ -69,7 +69,7 @@ def save_pdf_with_binding(images_or_writer, out_path):
     else:
         # PdfWriter合并
         writer = images_or_writer
-        writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
+        writer.compress_identical_objects()
         writer.create_viewer_preferences()
         writer.viewer_preferences.direction = "/R2L"
         for page in writer.pages:
